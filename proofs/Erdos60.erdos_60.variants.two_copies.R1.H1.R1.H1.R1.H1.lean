@@ -44,15 +44,9 @@ theorem OMA.solution : OMA.R_Erdos60_erdos_60_variants_two_copies_R1_H1_R1_H1_R1
   have hends := pos i hi
   have old (j : Fin 4) (hji : j ≠ i) : F.Adj (f j) (f (j+1)) := by
     by_contra hj
-    rcases pos j hj with hjv | hjv <;> rcases hends with hiv | hiv
-    · exact hji (f.injective (hjv.1.trans hiv.1.symm))
-    · have he : j = i+1 := f.injective (hjv.1.trans hiv.2.symm)
-      have he' : j+1 = i := f.injective (hjv.2.trans hiv.1.symm)
-      exact not_two_cycle i (he ▸ he')
-    · have he : j = i+1 := f.injective (hjv.1.trans hiv.2.symm)
-      have he' : j+1 = i := f.injective (hjv.2.trans hiv.1.symm)
-      exact not_two_cycle i (he ▸ he')
-    · exact hji (f.injective (hjv.1.trans hiv.1.symm))
+    rcases pos j hj with hjv | hjv <;> rcases hends with hiv | hiv <;> first
+      | exact hji (f.injective (hjv.1.trans hiv.1.symm))
+      | ((have he : j = i+1 := f.injective (hjv.1.trans hiv.2.symm); have he' : j+1 = i := f.injective (hjv.2.trans hiv.1.symm); exact not_two_cycle i (he ▸ he')))
   obtain ⟨e1, e2, e3, d1, d2, d3⟩ := cycle_indices i
   have h1 : F.Adj (f (i+1)) (f (i+2)) := by simpa only [e1] using old (i+1) d1
   have h2 : F.Adj (f (i+2)) (f (i+3)) := by simpa only [e2] using old (i+2) d2
